@@ -14,6 +14,9 @@ public class NameHasherApplication implements CommandLineRunner {
     @Autowired
     private NameHasherService nameHasherService;
     
+    @Autowired
+    private BCryptService bCryptService;
+    
     public static void main(String[] args) {
         SpringApplication.run(NameHasherApplication.class, args);
     }
@@ -50,5 +53,30 @@ public class NameHasherApplication implements CommandLineRunner {
             String hash = nameHasherService.hashName(testName);
             System.out.println("Attempt " + i + ": " + testName + " -> " + hash);
         }
+        
+        System.out.println();
+        System.out.println("=== BCrypt Password Hashing Demonstration ===");
+        System.out.println("BCrypt is non-deterministic and includes salt automatically");
+        System.out.println();
+        
+        bCryptService.demonstrateBCrypt("toto");
+        
+        List<String> sampleInputs = Arrays.asList("password123", "hello", "José");
+        System.out.println("=== Additional BCrypt Examples ===");
+        for (String input : sampleInputs) {
+            bCryptService.demonstrateBCrypt(input);
+        }
+        
+        if (args.length > 0) {
+            bCryptService.processCommandLineInputs(args);
+        }
+        
+        System.out.println();
+        System.out.println("=== Security Best Practices Summary ===");
+        System.out.println("✓ SHA-256: Deterministic, good for data integrity");
+        System.out.println("✓ BCrypt: Non-deterministic, ideal for passwords");
+        System.out.println("✓ Always use matches() for BCrypt verification");
+        System.out.println("✓ Never log plain passwords");
+        System.out.println("✓ Cost factor " + bCryptService.getCostFactor() + " provides strong security");
     }
 }
