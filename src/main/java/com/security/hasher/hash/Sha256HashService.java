@@ -1,4 +1,4 @@
-package com.security.hasher;
+package com.security.hasher.hash;
 
 import org.springframework.stereotype.Service;
 
@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
-public class NameHasherService {
+public class Sha256HashService {
     
     public String hashName(String name) {
         if (name == null || name.trim().isEmpty()) {
@@ -24,8 +24,6 @@ public class NameHasherService {
             throw e;
         }
     }
-    
-    
     
     public void processAndPrintHash(String name) {
         String hash = hashName(name);
@@ -56,7 +54,7 @@ public class NameHasherService {
             .filter(n -> n != null && !n.trim().isEmpty())
             .collect(Collectors.toMap(
                 n -> n,
-                NameHasherService::getHash,
+                Sha256HashService::getHash,
                 (existing, replacement) -> existing,
                 java.util.LinkedHashMap::new
             ));

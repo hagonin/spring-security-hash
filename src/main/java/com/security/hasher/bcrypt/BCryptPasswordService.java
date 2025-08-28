@@ -1,4 +1,4 @@
-package com.security.hasher;
+package com.security.hasher.bcrypt;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -7,17 +7,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class BCryptService {
+public class BCryptPasswordService {
     
     private final BCryptPasswordEncoder passwordEncoder;
     private final int costFactor;
     
-    public BCryptService() {
+    public BCryptPasswordService() {
         this.costFactor = 12;
         this.passwordEncoder = new BCryptPasswordEncoder(costFactor);
     }
     
-    public BCryptService(int costFactor) {
+    public BCryptPasswordService(int costFactor) {
         this.costFactor = costFactor;
         this.passwordEncoder = new BCryptPasswordEncoder(costFactor);
     }
